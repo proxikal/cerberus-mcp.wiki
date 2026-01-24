@@ -1,95 +1,46 @@
-# Welcome to Cerberus MCP
+# Welcome to Cerberus
 
-**Model Context Protocol server for AI-powered code exploration and persistent session memory**
+**Cerberus** is the Model Context Protocol (MCP) server designed exclusively for AI agents (like Claude, Cursor, and Windsurf). It solves the "amnesiac agent" problem by providing intelligent code exploration and persistent session memory.
 
-Cerberus combines intelligent code exploration with persistent session memory, designed exclusively for AI agents to maximize efficiency and maintain context across sessions.
-
-## What is Cerberus?
-
-Cerberus is an MCP (Model Context Protocol) server that provides AI agents with two powerful capabilities:
-
-### 1. 🔍 Intelligent Code Exploration
-
-Navigate codebases through AST-based analysis with **90%+ token reduction** compared to reading full files:
-
-- **Symbol search** - Find functions, classes, methods across entire codebase
-- **Skeletonization** - Get signatures without implementation (67% token savings)
-- **Context assembly** - One call for symbol + inheritance + dependencies
-- **Call graph analysis** - Understand caller/callee relationships
-- **Blueprint generation** - ASCII tree views of architecture
-
-### 2. 🧠 Persistent Session Memory
-
-Remember context across sessions with a **dual-layer memory system**:
-
-- **Global memory** (~/.cerberus/memory/) - Preferences and corrections across ALL projects
-- **Project memory** (.cerberus/memory/) - Architectural decisions per-project
-- **Auto-learning** - Extract patterns from git history
-- **Export/import** - Backup and share memory
-
-## Why Cerberus?
-
-### Token Efficiency
-Traditional approaches waste tokens by:
-- Reading entire files when you need one function (10,000+ tokens)
-- Re-explaining preferences every session (5,000+ tokens per session)
-- Searching text when you need structured code (95% false matches)
-
-Cerberus eliminates this waste:
-- `skeletonize` → 67% token savings vs full file read
-- `context()` → 70-90% savings vs manual workflow
-- Session memory → 95% savings vs per-message instructions
-
-**Real example:** Finding and understanding a function
-- Traditional: `grep` → `read` entire file → parse mentally → 10,000 tokens
-- Cerberus: `search` → `context()` → 1,500 tokens (85% savings)
-
-### Context-Aware Operation
-
-Cerberus adapts to your workspace:
-
-**Project Context** (has .git, go.mod, etc.):
-- Full toolset available (exploration + memory)
-- Index-based symbol search
-- Advanced analysis features
-
-**General Context** (brainstorming, notes):
-- Memory tools only
-- No accidental indexing
-- Perfect for concept work
-
-See **[Context-Aware Operation](Context-Aware-Operation)** for details.
-
-## Supported Languages
-
-- Python (.py)
-- JavaScript/TypeScript (.js, .ts, .jsx, .tsx)
-- Go (.go)
-- Markdown (.md)
-
-More languages coming soon.
-
-## Key Statistics
-
-- **51 MCP tools** across 9 categories
-- **90%+ token reduction** for code exploration
-- **95%+ token savings** with skill + memory vs traditional approaches
-- **10x faster** incremental updates vs full re-indexing
-- **562/564 tests passing** (99.6% pass rate)
-
-## Community
-
-- **GitHub**: [proxikal/cerberus-mcp](https://github.com/proxikal/cerberus-mcp)
-- **Issues**: [Report bugs or request features](https://github.com/proxikal/cerberus-mcp/issues)
-- **License**: MIT
-
-## Getting Started
-
-Use the **sidebar** to navigate through the documentation:
-- Start with **Installation** to set up Cerberus
-- Follow **Quick Start** for your first session
-- Explore **MCP Tools Reference** for all 51 tools
+> **Mission:** To enable AI agents to work on large codebases without "context window anxiety" or needing to be re-taught the project rules every session.
 
 ---
 
-**Built for AI agents. Optimized for efficiency. Designed for developers.**
+## ⚡ Why Cerberus?
+
+### 1. 📉 90% Token Reduction
+Traditional agents "read" files to understand them. Cerberus "explores" them.
+*   **Search** via AST (Abstract Syntax Tree) to find *exact* function definitions.
+*   **Skeletonize** code to see the structure without the implementation details.
+*   **Synthesize** context by pulling only the necessary dependencies and imports.
+
+### 2. 🧠 Persistent Memory
+Cerberus remembers.
+*   **Global Preferences:** "Always use 2 spaces indentation." (Applies everywhere)
+*   **Project Decisions:** "This project uses `pydantic` v2." (Applies to this repo)
+*   **Correction Learning:** "Don't use `print()`, use `logger.info()`." (Learned from git history)
+
+### 3. 🔍 Precision Navigation
+Stop "grepping" and start "navigating".
+*   `search(query="auth")`: Finds symbols, not just text matches.
+*   `call_graph(symbol="login")`: Maps who calls what.
+*   `diff_branches(branch="feature")`: Understands *semantic* changes, not just line diffs.
+
+---
+
+## 🚀 Quick Links
+
+| | |
+| :--- | :--- |
+| **🏁 [Quick Start](Quick-Start)** | Get up and running in 5 minutes. |
+| **🛠️ [MCP Tools](MCP-Tools-Reference)** | The complete list of 51+ tools. |
+| **📐 [Architecture](Architecture)** | How the system is built. |
+| **🤝 [Contributing](Contributing)** | Help us build the future of AI coding. |
+
+---
+
+## 🏗️ Status
+
+*   **Version:** 2.0.0
+*   **Stability:** Stable / Production Ready
+*   **Supported Languages:** Python, JavaScript, TypeScript, Go.
